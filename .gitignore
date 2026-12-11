@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Generated Prisma Client
+/generated/prisma/

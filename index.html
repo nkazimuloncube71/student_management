@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#39251d" />
+    <meta name="description" content="A simple dashboard for managing student records." />
+    <title>student_management</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <button class="brand" type="button" data-view="dashboard" aria-label="student_management dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="m3 9 9-5 9 5-9 5-9-5Z" />
+              <path d="M7 11.2v4.3c2.8 2.4 7.2 2.4 10 0v-4.3M21 9v6" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>student_management</strong>
+            <small>STUDENT MANAGEMENT</small>
+          </span>
+        </button>
+
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link is-active" type="button" data-view="dashboard" aria-label="Dashboard" title="Dashboard">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-link" type="button" data-view="students" aria-label="Students" title="Students">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="10" cy="7" r="4" /><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+            <span>Students</span>
+          </button>
+          <button class="nav-link" type="button" data-view="add" aria-label="Add student" title="Add student">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="10" cy="7" r="4" /><path d="M19 8v6m-3-3h6" /></svg>
+            <span>Add student</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="sidebar-note-line"></span>
+          <p>A simpler way to manage your students.</p>
+        </div>
+        <div class="sidebar-footer">
+          <span class="status-dot"></span>
+          <span>All records in one place</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Student management</p>
+            <h1 id="page-title">Dashboard</h1>
+            <p class="page-description" id="page-description">A clear view of your student records.</p>
+          </div>
+          <button class="button button-primary header-action" type="button" data-view="add">
+            <span class="button-plus" aria-hidden="true">+</span>
+            Add student
+          </button>
+        </header>
+
+        <section class="stats-grid" aria-label="Student statistics">
+          <article class="stat-card">
+            <span class="stat-icon stat-icon-brown" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="10" cy="7" r="4" /><path d="M20 8v6m-3-3h6" /></svg>
+            </span>
+            <div class="stat-content"><strong data-stat="total">0</strong><span>Total students</span><small>Student records</small></div>
+            <span class="stat-decoration" aria-hidden="true">01</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon stat-icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+            </span>
+            <div class="stat-content"><strong data-stat="email">0</strong><span>Emails on file</span><small>Contact details</small></div>
+            <span class="stat-decoration" aria-hidden="true">02</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon stat-icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+            </span>
+            <div class="stat-content"><strong data-stat="age">0</strong><span>Age recorded</span><small>Profiles with age</small></div>
+            <span class="stat-decoration" aria-hidden="true">03</span>
+          </article>
+        </section>
+
+        <section class="workspace-grid" aria-label="Student records and form">
+          <article class="panel records-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="section-kicker">Your directory</p>
+                <h2 id="records-title">Recent students</h2>
+                <p class="panel-description" id="records-description">A quick look at your latest records.</p>
+              </div>
+              <span class="count-pill" data-record-count>0</span>
+            </div>
+
+            <label class="search-box" id="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+              <input id="student-search" type="search" placeholder="Search students..." aria-label="Search students" />
+              <kbd>/</kbd>
+            </label>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th scope="col">Student</th><th scope="col">Age</th><th scope="col">Email</th><th scope="col" class="actions-heading">Actions</th></tr>
+                </thead>
+                <tbody id="student-rows"></tbody>
+              </table>
+              <div class="empty-state" id="empty-state" hidden>
+                <span class="empty-icon" aria-hidden="true">⌕</span>
+                <strong>No students found</strong>
+                <p>Try another search or add a new student record.</p>
+              </div>
+            </div>
+            <footer class="panel-footer">
+              <span id="records-summary">Showing 0 students</span>
+              <button class="text-button" type="button" id="view-all">View all students <span aria-hidden="true">→</span></button>
+            </footer>
+          </article>
+
+          <article class="panel form-panel" id="student-form-panel">
+            <div class="form-heading">
+              <span class="form-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 5v14m-7-7h14" /></svg>
+              </span>
+              <div>
+                <p class="section-kicker" id="form-kicker">New record</p>
+                <h2 id="form-title">Add a student</h2>
+              </div>
+            </div>
+            <p class="panel-description form-intro">Enter the student details below to create a profile.</p>
+
+            <form id="student-form">
+              <div class="field-row">
+                <label class="form-field">
+                  <span>First name <i>*</i></span>
+                  <input name="firstName" type="text" placeholder="e.g. Alex" autocomplete="given-name" required maxlength="60" />
+                </label>
+                <label class="form-field">
+                  <span>Surname <i>*</i></span>
+                  <input name="surname" type="text" placeholder="e.g. Morgan" autocomplete="family-name" required maxlength="60" />
+                </label>
+              </div>
+              <label class="form-field">
+                <span>Age</span>
+                <input name="age" type="number" placeholder="Enter age" min="1" max="120" inputmode="numeric" />
+              </label>
+              <label class="form-field">
+                <span>Email address</span>
+                <span class="input-with-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+                  <input name="email" type="email" placeholder="alex@example.com" autocomplete="email" maxlength="120" />
+                </span>
+              </label>
+              <div class="form-actions">
+                <button class="button button-primary submit-button" type="submit"><span id="submit-label">Create student</span><span aria-hidden="true">→</span></button>
+                <button class="button button-secondary" type="button" id="cancel-edit" hidden>Cancel</button>
+              </div>
+              <p class="form-hint"><span aria-hidden="true">✦</span> Keep your student information up to date.</p>
+            </form>
+          </article>
+        </section>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </main>
+    </div>
+  </body>
+</html>
